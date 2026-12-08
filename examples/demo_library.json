@@ -1,0 +1,71 @@
+{
+  "references": [
+    {
+      "id": "ref-001",
+      "type": "journal",
+      "title": "虚构标题甲:一种用于演示的虚构方法研究",
+      "authors": ["虚构作者甲", "虚构作者乙"],
+      "year": "2021",
+      "venue": "虚构学报",
+      "volume": "12",
+      "issue": "3",
+      "pages": "45-52",
+      "doi": "10.0000/fict.demo.001"
+    },
+    {
+      "id": "ref-002",
+      "type": "journal",
+      "title": "A Demonstration Study of a Fictional Method",
+      "authors": ["Demo, Alice", "Example, Bob", "Fictional, Carol", "Test, Dana"],
+      "year": "2022",
+      "venue": "Journal of Fictional Studies",
+      "volume": "8",
+      "issue": "1",
+      "pages": "101-110",
+      "doi": "10.0000/fict.demo.002"
+    },
+    {
+      "id": "ref-003",
+      "type": "journal",
+      "title": "A Demonstration Study of a Fictional Method",
+      "authors": ["Demo, Alice", "Example, Bob", "Fictional, Carol", "Test, Dana"],
+      "year": "2022",
+      "venue": "Journal of Fictional Studies",
+      "pages": "101-110",
+      "doi": "10.0000/fict.demo.002"
+    },
+    {
+      "id": "ref-004",
+      "type": "preprint",
+      "title": "An Imaginary Framework for Demonstration Purposes",
+      "authors": ["Placeholder, Erin", "Mockup, Frank"],
+      "year": "2023",
+      "arxiv": "2501.00001",
+      "url": "https://arxiv.org/abs/2501.00001",
+      "date": "2023-01-15"
+    },
+    {
+      "id": "ref-005",
+      "type": "journal",
+      "title": "An Imaginary Framework for Demonstration Purposes",
+      "authors": ["Placeholder, Erin", "Mockup, Frank"],
+      "year": "2024",
+      "venue": "Fictional Review",
+      "volume": "3",
+      "issue": "2",
+      "pages": "200-215",
+      "doi": "10.0000/fict.demo.005"
+    },
+    {
+      "id": "ref-006",
+      "type": "journal",
+      "title": "A Demonstration Study of a Fictional Method: Extended Analysis",
+      "authors": ["Unrelated, Gina", "Different, Henry"],
+      "year": "2023",
+      "venue": "Imaginary Letters",
+      "volume": "5",
+      "issue": "4",
+      "pages": "300-308"
+    }
+  ]
+}

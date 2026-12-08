@@ -1,0 +1,108 @@
+{
+  "_说明": "本文件为最小调用示例的示意输出(示例数据,全部文献为虚构)",
+  "case_id": "demo",
+  "status": "ok",
+  "reference_list": [
+    {
+      "id": "ref-001",
+      "formatted": "虚构作者甲, 虚构作者乙. 虚构标题甲:一种用于演示的虚构方法研究[J]. 虚构学报, 2021, 12(3): 45-52. DOI:10.0000/fict.demo.001.",
+      "source_records": [
+        "ref-001"
+      ],
+      "flags": []
+    },
+    {
+      "id": "ref-002",
+      "formatted": "DEMO A, EXAMPLE B, FICTIONAL C, et al. A Demonstration Study of a Fictional Method[J]. Journal of Fictional Studies, 2022, 8(1): 101-110. DOI:10.0000/fict.demo.002.",
+      "source_records": [
+        "ref-002",
+        "ref-003"
+      ],
+      "flags": []
+    },
+    {
+      "id": "ref-005",
+      "formatted": "PLACEHOLDER E, MOCKUP F. An Imaginary Framework for Demonstration Purposes[J]. Fictional Review, 2024, 3(2): 200-215. DOI:10.0000/fict.demo.005.",
+      "source_records": [
+        "ref-004",
+        "ref-005"
+      ],
+      "flags": []
+    },
+    {
+      "id": "ref-006",
+      "formatted": "UNRELATED G, DIFFERENT H. A Demonstration Study of a Fictional Method: Extended Analysis[J]. Imaginary Letters, 2023, 5(4): 300-308.",
+      "source_records": [
+        "ref-006"
+      ],
+      "flags": [
+        "identifier_missing"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "type": "library_loaded",
+      "detail": "载入并规范化 6 条记录",
+      "reason": "统一字段并分配稳定 ID"
+    },
+    {
+      "type": "ref_merged",
+      "detail": "['ref-003'] 并入 ref-002",
+      "reason": "必须合并:DOI 完全相同(10.0000/fict.demo.002)"
+    },
+    {
+      "type": "ref_merged",
+      "detail": "['ref-004'] 并入 ref-005",
+      "reason": "可以合并:标题与第一作者完全一致且年份差 ≤1(疑似重复版本,已合并)"
+    },
+    {
+      "type": "citation_remapped",
+      "detail": "正文引用 ref-004 已随合并改写为保留 ID ref-005",
+      "reason": "被合并 ID 的引用解析到其保留条目,引用不失效"
+    },
+    {
+      "type": "citation_remapped",
+      "detail": "正文引用 ref-004 已随合并改写为保留 ID ref-005",
+      "reason": "被合并 ID 的引用解析到其保留条目,引用不失效"
+    },
+    {
+      "type": "numbering_updated",
+      "detail": "按正文首次出现顺序重排 4 条引用为顺序编码制",
+      "reason": "任务要求顺序编码制/GB/T 7714 数字标注"
+    },
+    {
+      "type": "citation_inserted",
+      "detail": "正文共定位 4 个引用位点",
+      "reason": "扫描 [ref-XXX] 稳定标记;插入位置由 SKILL.md 引用插入规则人工/模型确定"
+    }
+  ],
+  "merge_decisions": [
+    {
+      "kept_id": "ref-002",
+      "merged_ids": [
+        "ref-003"
+      ],
+      "reason": "必须合并:DOI 完全相同(10.0000/fict.demo.002)",
+      "confidence": "certain",
+      "source_ids": [
+        "ref-002",
+        "ref-003"
+      ]
+    },
+    {
+      "kept_id": "ref-005",
+      "merged_ids": [
+        "ref-004"
+      ],
+      "reason": "可以合并:标题与第一作者完全一致且年份差 ≤1(疑似重复版本,已合并)",
+      "confidence": "high",
+      "source_ids": [
+        "ref-005",
+        "ref-004"
+      ]
+    }
+  ],
+  "uncertainties": [],
+  "manuscript_excerpt": "# 虚构演示稿件(示例,非真实研究)\n\n虚构方法在演示场景中的误差为 0.01 个虚构单位[1]。此前研究已表明该虚构方法的稳定性[2-3]。另有扩展分析讨论了不同结论[4]。\n\n一个虚构框架被提出用于演示目的[3]。该框架随后在正式版本中得到扩展[3]。\n"
+}
