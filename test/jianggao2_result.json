@@ -1,0 +1,169 @@
+{
+  "case_id": "jianggao2",
+  "manuscript": "我主要读了一篇文献,讲的是'先追踪后定位'的工作流[?]。\n这是具体方法。\n输入是 SVD 杂波滤波后的 IQ 数据包络[1]。微泡的点扩散函数在时空域中呈管状结构,它的粗细对应 PSF 的大小,方向由微泡速度决定。\n然后计算改进的黑塞矩阵。因为黑塞矩阵用于描述'局部弯曲程度',对管状结构比较敏感。作者加了一个参数 ε>1,作用是强调时间方向,把不沿时间走的结构抑制掉,避免同一帧里靠得近的微泡被误判成轨迹。\n把黑塞矩阵对角化得到三个特征值,代入 Jerman 函数打分[?]。这个函数专门增强管状结构,得分 0 到 1,越高越像管状结构。为了避免微泡的不同亮度影响到打分结果,用参数 τ 用来调节对微泡轨迹亮度不均匀的敏感度。\n然后进行二值化和细化,把管状结构削成一像素宽的中心线,并且只保留长度超过阈值的轨迹。\n第五步,沿轨迹的每个时间点,用径向对称算法做亚波长精确定位[?]。\n最后一步,用三次平滑样条拟合轨迹,插值出稠密轨迹并求导得到速度。样条的作用是滤掉定位噪声,保证速度和加速度连续。\n实验部分,作者设置了三个方法做对比:LAT 是标准流程;LATs 是作者特意引入的控制组——它在 LAT 基础上加了和 TAL 完全相同的三次平滑样条。为什么要设这个控制组?这是全文逻辑最严密的地方:为了排除'TAL 只是平滑得更好'这个替代解释。\n实验结果显示,TAL 即使在 2 倍浓度下的所有指标,都优于 LAT 在 1 倍浓度下的指标。而且 TAL 的计算成本只跟数据体积大小有关;LAT 的成本随每帧微泡数增长。所以在高浓度下,TAL 会更快。\n",
+  "reference_list": [
+    {
+      "id": "ref-005",
+      "formatted": "LEE SA, JELENKOVIC I, KOKOEVA MV, et al. Spatiotemporal Adaptive Eigenspectrum Remapping in Transcranial Ultrasound Localization Microscopy[EB/OL]. (2026-10-16)[2026-12-07]. https://arxiv.org/abs/2610.23099.",
+      "source_records": [
+        "ref-005"
+      ],
+      "flags": [
+        "identifier_missing"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "type": "library_loaded",
+      "detail": "载入并规范化 9 条记录",
+      "reason": "统一字段并分配稳定 ID"
+    },
+    {
+      "type": "ref_merged",
+      "detail": "['ref-007'] 并入 ref-001",
+      "reason": "必须合并:arXiv ID 相同(2601.01192)"
+    },
+    {
+      "type": "ref_merged",
+      "detail": "['ref-002'] 并入 ref-008",
+      "reason": "必须合并:arXiv ID 相同(2403.16848)"
+    },
+    {
+      "type": "ref_merged",
+      "detail": "['ref-009'] 并入 ref-006",
+      "reason": "可以合并:标题与第一作者完全一致且年份差 ≤1(疑似重复版本,已合并)"
+    },
+    {
+      "type": "numbering_updated",
+      "detail": "按正文首次出现顺序重排 1 条引用为顺序编码制",
+      "reason": "任务要求顺序编码制/GB/T 7714 数字标注"
+    },
+    {
+      "type": "citation_inserted",
+      "detail": "正文共定位 1 个引用位点",
+      "reason": "扫描 [ref-XXX] 稳定标记;插入位置由 SKILL.md 引用插入规则人工/模型确定"
+    }
+  ],
+  "merge_decisions": [
+    {
+      "kept_id": "ref-001",
+      "merged_ids": [
+        "ref-007"
+      ],
+      "reason": "必须合并:arXiv ID 相同(2601.01192)",
+      "confidence": "certain",
+      "source_ids": [
+        "ref-001",
+        "ref-007"
+      ]
+    },
+    {
+      "kept_id": "ref-008",
+      "merged_ids": [
+        "ref-002"
+      ],
+      "reason": "必须合并:arXiv ID 相同(2403.16848)",
+      "confidence": "certain",
+      "source_ids": [
+        "ref-008",
+        "ref-002"
+      ]
+    },
+    {
+      "kept_id": "ref-006",
+      "merged_ids": [
+        "ref-009"
+      ],
+      "reason": "可以合并:标题与第一作者完全一致且年份差 ≤1(疑似重复版本,已合并)",
+      "confidence": "high",
+      "source_ids": [
+        "ref-006",
+        "ref-009"
+      ]
+    }
+  ],
+  "status": "partial",
+  "uncertainties": [
+    {
+      "type": "identifier_missing",
+      "id": "ref-001",
+      "detail": "记录 ref-001 缺少 DOI,不因此拒绝合并,但标记 identifier_missing 提示合并置信度受限"
+    },
+    {
+      "type": "identifier_missing",
+      "id": "ref-003",
+      "detail": "记录 ref-003 缺少 DOI,不因此拒绝合并,但标记 identifier_missing 提示合并置信度受限"
+    },
+    {
+      "type": "identifier_missing",
+      "id": "ref-004",
+      "detail": "记录 ref-004 缺少 DOI,不因此拒绝合并,但标记 identifier_missing 提示合并置信度受限"
+    },
+    {
+      "type": "identifier_missing",
+      "id": "ref-005",
+      "detail": "记录 ref-005 缺少 DOI,不因此拒绝合并,但标记 identifier_missing 提示合并置信度受限"
+    },
+    {
+      "type": "identifier_missing",
+      "id": "ref-006",
+      "detail": "记录 ref-006 缺少 DOI,不因此拒绝合并,但标记 identifier_missing 提示合并置信度受限"
+    },
+    {
+      "type": "unresolved_citation",
+      "id": null,
+      "detail": "存在未解析的引用占位符 [?],需人工确认来源;所在句:「我主要读了一篇文献,讲的是'先追踪后定位'的工作流」"
+    },
+    {
+      "type": "unresolved_citation",
+      "id": null,
+      "detail": "存在未解析的引用占位符 [?],需人工确认来源;所在句:「把黑塞矩阵对角化得到三个特征值,代入 Jerman 函数打分」"
+    },
+    {
+      "type": "unresolved_citation",
+      "id": null,
+      "detail": "存在未解析的引用占位符 [?],需人工确认来源;所在句:「第五步,沿轨迹的每个时间点,用径向对称算法做亚波长精确定位」"
+    },
+    {
+      "type": "uncited_reference",
+      "id": "ref-001",
+      "detail": "文献 ref-001 在文献库中但正文未引用"
+    },
+    {
+      "type": "uncited_reference",
+      "id": "ref-003",
+      "detail": "文献 ref-003 在文献库中但正文未引用"
+    },
+    {
+      "type": "uncited_reference",
+      "id": "ref-004",
+      "detail": "文献 ref-004 在文献库中但正文未引用"
+    },
+    {
+      "type": "uncited_reference",
+      "id": "ref-006",
+      "detail": "文献 ref-006 在文献库中但正文未引用"
+    },
+    {
+      "type": "uncited_reference",
+      "id": "ref-008",
+      "detail": "文献 ref-008 在文献库中但正文未引用"
+    },
+    {
+      "type": "field_missing",
+      "id": "ref-003",
+      "detail": "记录缺少字段:pages, publisher(按 GB/T 7714 第 4 章该项目应著录,请补充或确认)"
+    },
+    {
+      "type": "field_missing",
+      "id": "ref-004",
+      "detail": "记录缺少字段:pages, publisher(按 GB/T 7714 第 4 章该项目应著录,请补充或确认)"
+    },
+    {
+      "type": "field_missing",
+      "id": "ref-006",
+      "detail": "记录缺少字段:pages, publisher(按 GB/T 7714 第 4 章该项目应著录,请补充或确认)"
+    }
+  ]
+}
